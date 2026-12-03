@@ -1,0 +1,44 @@
+%pal
+ nprocs 32
+end
+
+! B97-D def2-svp NEB-TS NormalSCF RIJCOSX  
+%MaxCore 10000
+
+%basis
+  NewGTO FE "def2-TZVP" end
+end
+
+%scf
+ MaxIter 1000 
+end
+
+! QMMM
+%mm
+ORCAFFFilename "mb_per.ORCAFF.prms" #ORCAFF file
+SwitchForceLJ true # Use the switch force scheme for the LJ interaction.
+LJCutOffInner 10.0 # Distance (in Ang)
+LJCutOffOuter 12.0 # Distance (in Ang)
+ShiftForceCoulomb true # Use the shift force scheme for the Coulomb interaction
+CoulombCutOff 10.0 # Distance (in Ang)
+end
+
+%qmmm
+ QMAtoms {1014:1021 1457:1464 2412:2415 2425 2430:2435 2440 2446:2451 2456 2462:2467 2472 2473:2475 2485:2491} end
+ Use_Active_InfoFromPDB true
+ PrintLevel 4
+ PrintQMRegion true         # Additionally print xyz and trj for QM region
+ PrintFullTRJ true          # Print trajectory of full system. Default true.
+end
+
+%neb
+NEB_End_PDBFile "mb_per_neb_product.pdb"
+Restart_ALLXYZFile "restart.allxyz"
+#PreOpt true
+Nimages 18
+TS_PDBFile "TS.pdb"
+Opt_Method FIRE
+printlevel 4
+end
+
+* pdbfile 0 6 mb_per_neb_reactant.pdb
