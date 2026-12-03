@@ -1,0 +1,18 @@
+
+&cntrl
+	imin=1, maxcyc=2000, ncyc=1000
+	ntb=1, ntc=1, ntf=1,
+	cut=10,ntxo=1, nmropt=1,
+	ntr=0, restraint_wt=100, restraintmask=':1-16,292-310,311-329,359-381,673-686@CA,C,O,N'
+&end
+/
+&wt
+ type='DUMPFREQ', istep1=100,
+&end
+&wt
+ type="END",
+&end
+ DISANG=restraint.RST
+ DUMPAVE=rest_opt.dat
+END
+

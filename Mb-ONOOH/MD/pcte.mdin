@@ -1,0 +1,23 @@
+
+&cntrl
+	imin=0,irest=1,ntx=5,
+	ntb=2,ntp=1,ntxo=1,
+	NSTLIM=50000, DT=.002, ioutfm=1,
+	NTC=2,NTF=2,
+	ntt=1,temp0=300.0, tautp=2.0, ig=-1
+	ntpr=1000,ntwx=1000,ntwr=1000,ntwv=0,ntwe=0,
+	iwrap=1, 
+	ntr=0, restraint_wt=100, restraintmask=':1-16,292-310,311-329,359-381,673-686@CA,C,O,N'
+	cut = 10, nmropt=1,
+&end
+/
+&wt
+ type='DUMPFREQ', istep1=100,
+&end
+/
+&wt
+ type="END",
+&end
+ DISANG=restraint.RST
+ DUMPAVE=rest_pcte.mdat
+END
