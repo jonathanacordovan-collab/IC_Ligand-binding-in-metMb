@@ -1,0 +1,39 @@
+%pal
+  nprocs 16
+end
+
+! QMMM def2-svp B97-D RIJCOSX TightSCF Opt
+   
+%MaxCore 2000
+
+%basis
+  NewGTO FE "def2-TZVP" end
+end
+
+%scf
+ MaxIter 1000 
+end
+
+%mm
+  ORCAFFFilename "489_sinagua.ORCAFF.prms"  # (de CHARMM36)
+  SwitchForceLJ true
+  LJCutOffInner 10.0
+  LJCutOffOuter 12.0
+  ShiftForceCoulomb true      # electrostatic embedding con charge-shift
+  CoulombCutOff 10.0
+end
+
+%qmmm
+  QMAtoms {1014:1021 1457:1464 2412:2415 2425 2430:2435 2440 2446:2451 2456 2462:2467 2472:2475} end
+  Use_Active_InfoFromPDB true
+  PrintLevel 4
+end
+
+# Tip: para más precisión de integración
+# %method
+#   Grid5
+#   FinalGrid6
+# end
+
+* pdbfile 1 6 489_sinagua.pdb
+

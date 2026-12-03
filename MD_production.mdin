@@ -1,0 +1,23 @@
+#prod20ns
+&cntrl
+        imin=0,
+        ntb=2,ntp=1,
+        nstlim=10000000 , DT=.002, ntwx=5000, ntpr=5000, ntwr=5000,
+        ntc=2, ntf=2, ioutfm=1, tautp=2.0, ig=-1
+        ntt=3,gamma_ln=5.0,tempi=300.0,temp0=300.0,
+        cut = 10,ntxo=1,
+        irest=1,ntx=5,
+        iwrap=1,nmropt=0,
+	ntr=0, restraint_wt=100, restraintmask=':1-16,292-310,311-329,359-381,673-686@CA,C,O,N'
+&end
+/
+&wt
+ type='DUMPFREQ', istep1=100,
+&end
+/
+&wt
+ type="END",
+&end
+ DISANG=restraint.RST
+ DUMPAVE=rest.dat
+END
